@@ -57,7 +57,9 @@ end
 function MainPanel:BuildHeaderLabels()
     local labels = self.headerLabelsBuffer
     labels[1] = L["MapName"] or "Map"
-    labels[2] = L["PhaseID"] or "当前位面"
+    -- 位面列已取消，保留占位以维持列索引
+    -- labels[2] = L["PhaseID"] or "当前位面"
+    labels[2] = ""
     labels[3] = L["LastRefresh"] or "Last"
     labels[4] = L["NextRefresh"] or "Next"
     return labels

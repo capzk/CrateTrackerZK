@@ -235,7 +235,8 @@ function TableUIRebuildEngine:Rebuild(tableUI, frame, headerLabels, deps)
     local horizontalPadding = chromeMetrics.horizontalPadding
     local defaultProfile = GetReusableMap(frame, "__ctkDefaultProfileBuffer")
     defaultProfile.showHeader = true
-    defaultProfile.showPhaseColumn = true
+    -- defaultProfile.showPhaseColumn = true
+    defaultProfile.showPhaseColumn = false -- 位面功能已取消
     defaultProfile.showLastRefreshColumn = true
     defaultProfile.phaseShortMode = false
     defaultProfile.showDeletedRows = false

@@ -140,7 +140,8 @@ local function GetVisibilityProfile(frame)
     if TableUILayoutEngine and TableUILayoutEngine.GetVisibilityProfile then
         return TableUILayoutEngine:GetVisibilityProfile(frame)
     end
-    return { showHeader = true, showPhaseColumn = true, showLastRefreshColumn = true, phaseShortMode = false, showDeletedRows = false, isFullInfo = true, compactByWidth = false }
+    -- return { showHeader = true, showPhaseColumn = true, showLastRefreshColumn = true, phaseShortMode = false, showDeletedRows = false, isFullInfo = true, compactByWidth = false }
+    return { showHeader = true, showPhaseColumn = false, showLastRefreshColumn = true, phaseShortMode = false, showDeletedRows = false, isFullInfo = true, compactByWidth = false }
 end
 
 local function GetHeaderWidthRatio(frame)
@@ -234,7 +235,8 @@ local function CalculateTableLayout(frame, profile, layoutScale, chromeMetrics, 
     if TableUILayoutEngine and TableUILayoutEngine.CalculateTableLayout then
         return TableUILayoutEngine:CalculateTableLayout(frame, profile, layoutScale, chromeMetrics, verticalMetrics, GetTableParent)
     end
-    return { parent = GetTableParent(frame), scale = 1, fontScale = 1, rowHeight = FIXED_ROW_HEIGHT, rowGap = 2, headerHeight = 0, headerGap = 0, headerAlpha = 0, tableWidth = 1, startX = INNER_TABLE_SIDE_MARGIN, startY = 0, showPhaseColumn = true, showLastRefreshColumn = true, phaseShortMode = false, showHeader = false }
+    -- return { parent = GetTableParent(frame), scale = 1, fontScale = 1, rowHeight = FIXED_ROW_HEIGHT, rowGap = 2, headerHeight = 0, headerGap = 0, headerAlpha = 0, tableWidth = 1, startX = INNER_TABLE_SIDE_MARGIN, startY = 0, showPhaseColumn = true, showLastRefreshColumn = true, phaseShortMode = false, showHeader = false }
+    return { parent = GetTableParent(frame), scale = 1, fontScale = 1, rowHeight = FIXED_ROW_HEIGHT, rowGap = 2, headerHeight = 0, headerGap = 0, headerAlpha = 0, tableWidth = 1, startX = INNER_TABLE_SIDE_MARGIN, startY = 0, showPhaseColumn = false, showLastRefreshColumn = true, phaseShortMode = false, showHeader = false }
 end
 
 local function GetRowsBlockHeight(rowCount, rowHeight, rowGap)

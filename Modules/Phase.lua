@@ -72,21 +72,29 @@ function Phase:Reset()
     self.sessionStartedAt = Utils and Utils.GetCurrentTimestamp and Utils:GetCurrentTimestamp() or 0;
 end
 
+-- 12.1.7 起生物/载具/宠物/游戏对象 GUID 中的 realm 信息已被混淆，
+-- 无法再从探针单位解析出可用的位面（layer）标识，位面功能取消。
 function Phase:GetLayerFromNPC()
+    --[==[
     if PhaseProbeService and PhaseProbeService.GetPreferredPhase then
         return PhaseProbeService:GetPreferredPhase("mouseover", "target");
     end
+    --]==]
     return nil;
 end
 
 function Phase:HasProbeUnit()
+    --[==[
     if PhaseProbeService and PhaseProbeService.HasValidProbeUnit then
         return PhaseProbeService:HasValidProbeUnit("mouseover", "target");
     end
+    --]==]
     return false;
 end
 
 function Phase:UpdatePhaseInfo(currentMapID)
+    -- 位面功能已取消：12.1.7 起 GUID 位面信息不可用。
+    --[==[
     if not Data then return end
     if Area and Area.IsActive and not Area:IsActive() then
         return;
@@ -228,4 +236,6 @@ function Phase:UpdatePhaseInfo(currentMapID)
             end
         end
     end
+    --]==]
+    return;
 end

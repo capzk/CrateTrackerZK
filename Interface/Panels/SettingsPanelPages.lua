@@ -221,6 +221,8 @@ function SettingsPanelPages:BuildNotificationsPage(parent, pageKey, pages, contr
         end
     end)
 
+    -- 位面功能已取消，移除“位面变化团队报告”开关
+    --[==[
     controls.phaseTeamAlert = SettingsPanelFactory:CreateCheckbox(
         page,
         controls.teamNotification,
@@ -239,8 +241,9 @@ function SettingsPanelPages:BuildNotificationsPage(parent, pageKey, pages, contr
         )
     )
     ReanchorCheckbox(controls.phaseTeamAlert, controls.teamNotification, 26, -14)
+    --]==]
 
-    controls.autoReport = SettingsPanelFactory:CreateCheckbox(page, controls.phaseTeamAlert, lt("SettingsAutoReport", "自动通知"), function(enabled)
+    controls.autoReport = SettingsPanelFactory:CreateCheckbox(page, controls.teamNotification, lt("SettingsAutoReport", "自动通知"), function(enabled)
         if SettingsPanelActions and SettingsPanelActions.SetAutoTeamReportEnabled then
             SettingsPanelActions:SetAutoTeamReportEnabled(enabled)
         end

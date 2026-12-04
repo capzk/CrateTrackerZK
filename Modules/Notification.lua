@@ -41,7 +41,9 @@ function Notification:Initialize()
         local settings = NotificationSettingsStore:Load();
         self.teamNotificationEnabled = settings.teamNotificationEnabled;
         self.leaderModeEnabled = settings.leaderModeEnabled;
-        self.phaseTeamAlertEnabled = settings.phaseTeamAlertEnabled;
+        -- 位面功能已取消，忽略旧配置中残留的位面团队报告开关
+        -- self.phaseTeamAlertEnabled = settings.phaseTeamAlertEnabled;
+        self.phaseTeamAlertEnabled = false;
         self.soundAlertEnabled = settings.soundAlertEnabled;
         self.autoTeamReportEnabled = settings.autoTeamReportEnabled;
         self.autoTeamReportInterval = settings.autoTeamReportInterval;
@@ -60,7 +62,9 @@ function Notification:IsLeaderModeEnabled()
 end
 
 function Notification:IsPhaseTeamAlertEnabled()
-    return self.phaseTeamAlertEnabled == true;
+    -- 位面功能已取消
+    -- return self.phaseTeamAlertEnabled == true;
+    return false;
 end
 
 function Notification:IsSoundAlertEnabled()
