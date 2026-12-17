@@ -441,6 +441,8 @@ local function GetCountdownColor(rowId, seconds, isHidden, isHovered, cache)
     if isHovered then
         return 1.0, 0.82, 0.20, 1.0
     end
+    -- 位面功能已取消，倒计时颜色不再受位面状态影响
+    --[==[
     if cache and cache.hasPhaseMismatch then
         local normal = cfg.GetTextColor("normal")
         return normal[1], normal[2], normal[3], normal[4]
@@ -449,6 +451,7 @@ local function GetCountdownColor(rowId, seconds, isHidden, isHovered, cache)
         local normal = cfg.GetTextColor("normal")
         return normal[1], normal[2], normal[3], normal[4]
     end
+    --]==]
     if seconds == nil then
         local normal = cfg.GetTextColor("normal")
         return normal[1], normal[2], normal[3], normal[4]

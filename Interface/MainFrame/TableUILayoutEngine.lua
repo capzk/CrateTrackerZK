@@ -133,7 +133,9 @@ function TableUILayoutEngine:GetVisibilityProfile(frame)
     local headerFullyHiddenWidth = baselineWidth - HEADER_COLLAPSE_TRANSITION_WIDTH
     local profile = {
         showHeader = true,
-        showPhaseColumn = true,
+        -- 位面功能已取消：始终不显示位面列
+        -- showPhaseColumn = true,
+        showPhaseColumn = false,
         showLastRefreshColumn = true,
         phaseShortMode = false,
         showDeletedRows = false,
@@ -363,10 +365,13 @@ function TableUILayoutEngine:CalculateColumnWidths(rows, headerLabels, totalWidt
 
     if profile and profile.compactByWidth == true then
         local remaining = math.max(0, math.floor((totalWidth or 0) - mapNaturalWidth + 0.5))
-        local showPhase = true
+        -- 位面功能已取消：不再为位面列分配宽度
+        -- local showPhase = true
+        local showPhase = false
         local showLast = true
         local usePhaseShort = false
 
+        --[==[
         if remaining < (phaseFullNeed + lastNeed + nextNeed) then
             showLast = false
             if remaining < (phaseFullNeed + nextNeed) then
@@ -376,6 +381,10 @@ function TableUILayoutEngine:CalculateColumnWidths(rows, headerLabels, totalWidt
                     usePhaseShort = false
                 end
             end
+        end
+        --]==]
+        if remaining < (lastNeed + nextNeed) then
+            showLast = false
         end
 
         profile.showPhaseColumn = showPhase
@@ -400,6 +409,11 @@ function TableUILayoutEngine:CalculateColumnWidths(rows, headerLabels, totalWidt
 
         local result = type(outWidths) == "table" and outWidths or {0, 0, 0, 0}
         ClearArray(result)
+        -- 位面列已取消，仍保持 1..4 索引连续，避免 ipairs 求和被 nil 截断
+        result[1] = 0
+        result[2] = 0
+        result[3] = 0
+        result[4] = 0
 
         local otherIndices = GetReusableArray(self, "__ctkOtherIndicesBuffer")
         local otherDesired = GetReusableArray(self, "__ctkOtherDesiredBuffer")
@@ -449,8 +463,14 @@ function TableUILayoutEngine:CalculateColumnWidths(rows, headerLabels, totalWidt
 
     local result = type(outWidths) == "table" and outWidths or {0, 0, 0, 0}
     ClearArray(result)
+    -- 位面列已取消，仍保持 1..4 索引连续，避免 ipairs 求和被 nil 截断
+    result[1] = 0
+    result[2] = 0
+    result[3] = 0
+    result[4] = 0
 
-    local showPhase = profile and profile.showPhaseColumn == true or false
+    -- local showPhase = profile and profile.showPhaseColumn == true or false
+    local showPhase = false -- 位面功能已取消
     local showLast = profile and profile.showLastRefreshColumn == true or false
     local showNext = true
 
@@ -504,6 +524,10 @@ function TableUILayoutEngine:CalculateColumnWidths(rows, headerLabels, totalWidt
 
         local distributed = self:DistributeWidths(activeDesired, activeMinWidths, activeMaxWidths, availableWidth, GetReusableArray(self, "__ctkDistributedActiveBuffer"))
         ClearArray(result)
+        result[1] = 0
+        result[2] = 0
+        result[3] = 0
+        result[4] = 0
         for index, colIndex in ipairs(activeIndices) do
             result[colIndex] = distributed[index] or 0
         end
@@ -543,7 +567,8 @@ function TableUILayoutEngine:CalculateTableLayout(frame, profile, layoutScale, c
         tableWidth = tableWidth,
         startX = INNER_TABLE_SIDE_MARGIN,
         startY = 0,
-        showPhaseColumn = visibilityProfile.showPhaseColumn == true,
+        -- showPhaseColumn = visibilityProfile.showPhaseColumn == true,
+        showPhaseColumn = false, -- 位面功能已取消
         showLastRefreshColumn = visibilityProfile.showLastRefreshColumn == true,
         phaseShortMode = visibilityProfile.phaseShortMode == true,
         showHeader = headerState.shown,
